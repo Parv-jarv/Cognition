@@ -1,16 +1,18 @@
-
 import React from 'react';
 import Login from './login';
-import { Link, Routes, Route } from 'react-router-dom';
+import { Link, Routes, Route, Navigate } from 'react-router-dom';
 import Register from './register';
 import Pin_main from './pin';
-import logo from './img/logo.png'
-
+import logo from './img/logo.png';
 
 const App = () => {
   return (
     <Routes>
-      <Route path="/" element= {
+      <Route path="/index.html" element={<Navigate to="/" replace />} />
+
+      <Route
+        path="/"
+        element={
           <header className="bg-background min-h-screen">
             <Footer />
             <Info />
@@ -19,14 +21,12 @@ const App = () => {
         }
       />
 
-      <Route path="/login" element = {<Login />} />
-      <Route path="/register" element = {<Register />} />
-      <Route path="/register/pin" element = {<Pin_main />} />
-      
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/register/pin" element={<Pin_main />} />
     </Routes>
   );
 };
-
 
 export function Footer() {
   return (
@@ -98,21 +98,23 @@ function GetStarted() {
 
         <div className="flex justify-center md:justify-end flex-wrap gap-4">
 
-          <Link to="/login"
+          <Link
+            to="/login"
             className="group relative h-12 overflow-hidden rounded-md bg-neutral-950 px-8 py-2 text-neutral-50 flex items-center"
           >
             <span className="relative z-10">Login</span>
             <span className="absolute inset-0 overflow-hidden rounded-md">
-            <span className="absolute left-0 aspect-square w-full origin-center -translate-x-full rounded-full bg-accent transition-all duration-500 group-hover:-translate-x-0 group-hover:scale-150"></span>
+              <span className="absolute left-0 aspect-square w-full origin-center -translate-x-full rounded-full bg-accent transition-all duration-500 group-hover:-translate-x-0 group-hover:scale-150"></span>
             </span>
           </Link>
 
-          <Link to="/register"
+          <Link
+            to="/register"
             className="group relative z-0 h-12 overflow-hidden rounded-md bg-neutral-950 px-8 py-2 text-neutral-50 flex items-center"
           >
             <span className="relative z-10">Register</span>
             <span className="absolute inset-0 overflow-hidden rounded-md">
-            <span className="absolute left-0 aspect-square w-full origin-center translate-x-full rounded-full bg-accent transition-all duration-500 group-hover:-translate-x-0 group-hover:scale-150"></span>
+              <span className="absolute left-0 aspect-square w-full origin-center translate-x-full rounded-full bg-accent transition-all duration-500 group-hover:-translate-x-0 group-hover:scale-150"></span>
             </span>
           </Link>
         </div>

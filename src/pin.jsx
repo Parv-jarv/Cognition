@@ -55,7 +55,7 @@ function FirstTimePin() {
             <input
             key = {index}
             type = "text"
-            value = {pin[index] || ""}
+            value={pin[index] || ""}
             readOnly
             maxLength="1"
             className="text-background block size-9.5 text-center bg-transparent border-t-transparent border-b-2 border-x-transparent border-b-line-2 sm:text-sm text-foreground placeholder:text-muted-foreground-1 focus:border-t-transparent focus:border-x-transparent focus:border-b-primary-focus focus:ring-0 disabled:opacity-50 disabled:pointer-events-none"
