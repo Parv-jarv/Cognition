@@ -1,9 +1,11 @@
+
 import React from 'react';
 import Login from './login';
 import { Link, Routes, Route, Navigate } from 'react-router-dom';
 import Register from './register';
 import Pin_main from './pin';
 import logo from './img/logo.png';
+import { hasPin } from './pinRegister';
 
 const App = () => {
   return (
@@ -21,9 +23,32 @@ const App = () => {
         }
       />
 
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/register/pin" element={<Pin_main />} />
+      <Route
+        path="/login"
+        element={
+          hasPin()
+            ? <Login />
+            : <Navigate to="/register/pin" replace />
+        }
+      />
+
+      <Route
+        path="/register"
+        element={
+          hasPin()
+            ? <Navigate to="/login" replace />
+            : <Navigate to="/register/pin" replace />
+        }
+      />
+
+      <Route
+        path="/register/pin"
+        element={
+          hasPin()
+            ? <Navigate to="/login" replace />
+            : <Pin_main />
+        }
+      />
     </Routes>
   );
 };
