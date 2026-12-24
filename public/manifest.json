@@ -1,0 +1,19 @@
+
+{
+    "name": "Cognition",
+    "short_name": "Cog",
+    "description": "A private mental health journal.",
+    "start_url": "/mind/",
+    "scope": "/mind/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#2D2D34",
+    "icons": [
+        {
+            "src": "/mind/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}

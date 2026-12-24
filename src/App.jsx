@@ -5,6 +5,7 @@ import { Link, Routes, Route, Navigate } from 'react-router-dom';
 import Register from './register';
 import Pin_main from './pin';
 import Main_page from './main_page';
+import Entries from './entries';
 import logo from './img/logo.png';
 
 const App = () => {
@@ -30,6 +31,8 @@ const App = () => {
       <Route path="/register/pin" element={<Pin_main />} />
 
       <Route path="/main_page" element={<Main_page />} />
+
+      <Route path="/entries" element={<Entries />} />
     </Routes>
   );
 };
