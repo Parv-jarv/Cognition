@@ -1,6 +1,8 @@
+
 import React from "react";
 import Delete from "./img/delete.png";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { createPin, verifyPin } from "./pinRegister";
 
 function Pin_main() {
@@ -37,6 +39,7 @@ export function FirstTimePin({ mode = "create" }) {
   const [pin, setPin] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const navigate = useNavigate();
 
   async function handlePin() {
     if (pin.length !== 6) {
@@ -54,7 +57,7 @@ export function FirstTimePin({ mode = "create" }) {
       const correct = await verifyPin(pin);
 
       if (correct) {
-        setSuccess("PIN correct! Welcome back.");
+        navigate("/main_page");
       } else {
         setError("Incorrect PIN. Please try again.");
         setPin("");
